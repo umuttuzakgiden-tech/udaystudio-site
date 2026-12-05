@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#09090d">
+<meta name="color-scheme" content="dark">
+<title>UyumBirlik</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="UyumBirlik">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="./icons/favicon.ico" sizes="any">
+<link rel="icon" href="./icons/favicon.svg" type="image/svg+xml">
+<script>/* İlk boyamadan önce (ayrıntı src/theme/tema.ts, src/ui/acilis.ts):
+   1) Tema: kayıtlı seçim (koreo-tema; eski uyum-tema / uday-theme) aynen; seçim yoksa KOYU. Kök sınıf ub / ub light,
+      color-scheme ve theme-color da şimdi ayarlanır ki açılışta beyaz parlama olmasın.
+   2) Açılış animasyonu: oturumda ilk açılışta tam (~4 sn), aynı sekmede yenilemede kısa (acilis-kisa);
+      otomasyon (test) tarayıcısında hiç gösterilmez (acilis-yok; açılış testi navigator.webdriver'ı gizler).
+      Uygulama hiç yüklenemezse ekran 20 sn sonra kalkar.
+      Oturum anahtarı src/library/anahtarlar.ts ACILIS_GOSTERILDI ile aynı. */
+(function(){var v,d=document.documentElement,k,m;try{v=localStorage.getItem("koreo-tema")||localStorage.getItem("uyum-tema")||localStorage.getItem("uday-theme")}catch(e){}if(v==="dark")v="koyu";if(v==="light")v="acik";k=!(v==="acik"||(v==="sistem"&&!matchMedia("(prefers-color-scheme: dark)").matches));d.classList.add("ub");d.classList.toggle("light",!k);m=document.querySelector('meta[name="color-scheme"]');if(m)m.content=k?"dark":"light";m=document.querySelector('meta[name="theme-color"]');if(m)m.content=k?"#09090d":"#f7f7f7";if(navigator.webdriver)d.classList.add("acilis-yok");else try{if(sessionStorage.getItem("koreo-acilis-gosterildi"))d.classList.add("acilis-kisa");else sessionStorage.setItem("koreo-acilis-gosterildi","1")}catch(e){}setTimeout(function(){var e=document.getElementById("acilis");if(e)e.remove()},20000)})()</script>
+<style>html{background:#09090d}html.light{background:#f7f7f7}</style>
+  <script type="module" crossorigin src="./assets/index-Di62duEm.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-vLRGBCit.css">
+</head>
+<body data-tab="2d">
+<div id="acilis" class="ubk" aria-hidden="true">
+  <svg class="star" viewBox="0 0 100 100">
+    <defs><filter id="acSh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="0" stdDeviation="2.2" flood-color="#000" flood-opacity=".7"/></filter><filter id="acShL" x="-30%" y="-30%" width="170%" height="170%"><feDropShadow dx="1.4" dy="1.8" stdDeviation="1.8" flood-color="#000006" flood-opacity=".32"/></filter></defs>
+    <g fill="#f39200">
+      <rect class="bar b1" x="44.75" y="2" width="10.5" height="96"/>
+      <g transform="rotate(90 50 50)"><rect class="bar b2 gl" x="44.75" y="2" width="10.5" height="96"/></g>
+      <g transform="rotate(-45 50 50)"><rect class="bar b3 gl" x="44.75" y="2" width="10.5" height="96"/></g>
+      <g transform="rotate(45 50 50)"><rect class="bar b4 gl" x="44.75" y="2" width="10.5" height="96"/></g>
+    </g>
+  </svg>
+  <div class="word"><div class="wm"><span class="w1">Uyum</span><span class="w2">Birlik</span></div><div class="mk"><i></i><i></i><i></i><i></i></div></div>
+  <div class="tag">Halk oyunları sahne ve koreografi stüdyosu</div>
+  <div class="prog"><i></i></div>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="ic-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+      <symbol id="ic-unlock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.6-1.7"/></symbol>
+      <symbol id="ic-magnet" viewBox="0 0 24 24"><path d="M6 4v7a6 6 0 0 0 12 0V4h-4v7a2 2 0 0 1-4 0V4z"/><path d="M6 8h4M14 8h4"/></symbol>
+      <symbol id="ic-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9.3 4v16M14.7 4v16M4 9.3h16M4 14.7h16"/></symbol>
+      <symbol id="ic-ghost" viewBox="0 0 24 24"><circle cx="7" cy="12" r="3.5" stroke-dasharray="2.2 2"/><path d="M11 12h3.5" stroke-dasharray="2 1.6"/><circle cx="18" cy="12" r="3.2"/></symbol>
+      <symbol id="ic-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+</svg>
+<div id="bootLoad" hidden><div class="ldcard" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="ld nostar" aria-hidden="true"><span class="ldg"><i></i><i></i><i></i><i></i></span><span class="lring"></span></span><b class="ldtitle" role="status"><span class="ldots">Yükleniyor</span></b><div class="ldrow"><div class="ldbar"><i></i></div><span class="ldpct">%0</span></div><span class="ldphase">Uygulama açılıyor</span><span class="ldeta"></span><button class="ldcancel" hidden>İptal</button></div></div>
+<header class="topbar ubk">
+  <div class="brand ubk">
+    <svg class="ublogo" width="26" height="26" viewBox="0 0 100 100" role="img" aria-label="UyumBirlik"><defs><filter id="ubLogoK" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="0" stdDeviation="2.2" flood-color="#000" flood-opacity=".7"/></filter><filter id="ubLogoA" x="-30%" y="-30%" width="170%" height="170%"><feDropShadow dx="1.4" dy="1.8" stdDeviation="1.8" flood-color="#000006" flood-opacity=".32"/></filter></defs><g fill="#f39200"><rect x="44.75" y="2" width="10.5" height="96"/><rect class="gl" x="44.75" y="2" width="10.5" height="96" transform="rotate(90 50 50)"/><rect class="gl" x="44.75" y="2" width="10.5" height="96" transform="rotate(-45 50 50)"/><rect class="gl" x="44.75" y="2" width="10.5" height="96" transform="rotate(45 50 50)"/></g></svg>
+    <div class="bt"><span class="ubad"><b>Uyum</b>Birlik</span><small id="projTitle"></small></div>
+  </div>
+  <nav class="ubtabs tabs ubk" aria-label="Görünüm">
+    <button class="tb" data-tab="lib">Oyunlar</button>
+    <button class="tb active" data-tab="2d">2D sahne</button>
+    <button class="tb" data-tab="3d">3D önizleme</button>
+    <button class="tb" data-tab="set">Ayarlar</button>
+  </nav>
+  <div class="ubsosyal ubk">
+    <div class="tb-right ub2d">
+      <button class="ib not-set no3d" id="undo" aria-label="Geri al" data-tip="Geri al (Ctrl+Z)"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-2"/></svg></button>
+      <button class="ib not-set no3d" id="redo" aria-label="İleri al" data-tip="İleri al (Ctrl+Shift+Z)"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14l5-5-5-5M20 9H10a6 6 0 0 0 0 12h2"/></svg></button>
+      <button class="ib only2d" id="zFocus" aria-pressed="false" aria-label="Odak modu: sahneyi büyüt" data-tip="Odak modu: yalnızca sahne, tam ekran (F) · çıkış Esc"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <button class="btnp only2d" id="png" data-tip="Sahnenin görüntüsünü PNG dosyası olarak indir"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg><span>Dışa aktar</span></button>
+    <span class="rectime only3d" id="recTime" hidden><i></i>KAYIT <b>0:00</b></span>
+    <button class="btnp only3d" id="recBtn" data-tip="Koreografiyi baştan oynatır ve 3D görüntüyü video olarak indirir"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12z"/></svg><span>Video kaydet</span></button>
+    </div>
+    <button class="tb" data-tab="ark" aria-label="Arkadaşlar" title="Arkadaşlar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg><span>Arkadaşlar</span></button>
+    <button class="tb" data-tab="sin" aria-label="Sınıflarım" title="Sınıflarım"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M9.5 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM21 19v-1a4 4 0 0 0-3-3.9M16 3.1a3.5 3.5 0 0 1 0 6.8"/></svg><span>Sınıflarım</span></button>
+    <button class="av me" id="meAv" data-tab="prof" aria-label="Profilim" title="Profilim"></button>
+  </div>
+</header>
+
+<main class="workspace">
+  <nav class="rail ubk" aria-label="Araçlar">
+    <button aria-label="Seçim" data-tip="Seçim" class="rb only2d" data-pop="popSel"><i><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 2-3 6z"/></svg></i><span>Seçim</span></button>
+    <button aria-label="Dizilim" data-tip="Dizilim" class="rb only2d" data-pop="popForm"><i><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a2 2 0 1 0 0 .01M5 9a2 2 0 1 0 0 .01M19 9a2 2 0 1 0 0 .01M7.5 18a2 2 0 1 0 0 .01M16.5 18a2 2 0 1 0 0 .01"/></svg></i><span>Dizilim</span></button>
+    <button aria-label="Kulis girişi: şeritlerin bekleme sırası ve çıkış tarafı" data-tip="Kulis girişi: şeritlerin bekleme sırası ve çıkış tarafı" class="rb only2d" data-pop="popStage"><i><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h4v16H3zM17 4h4v16h-4zM10 12h4M12 10l2 2-2 2"/></svg></i><span>Kulis girişi</span></button>
+    <button aria-label="Notlar" data-tip="Notlar" class="rb only2d" data-pop="popNotes" id="rbNotes"><i><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v12l-4 4H5zM15 20v-4h4M8 9h8M8 13h5"/></svg></i><span>Notlar</span><em class="ndot" id="ntDot" hidden></em></button>
+    <button aria-label="Medyadan oluştur" data-tip="Medyadan oluştur: fotoğraf ya da videodan dizilimleri ve geçişleri otomatik çıkar" class="rb only2d" id="rbMedia"><i><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v12H4zM12 10a3 3 0 1 0 0 6a3 3 0 1 0 0-6"/></svg></i><span>Medya</span></button>
+    <button aria-label="Ritim" data-tip="Ritim" class="rb" data-pop="popMusic"><i><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-3-3a3 3 0 0 1 3 3zM20 16a3 3 0 1 1-3-3a3 3 0 0 1 3 3z"/></svg></i><span>Ritim</span></button>
+    <button aria-label="Atmosfer" data-tip="Atmosfer" class="rb only3d" data-pop="popAtmo"><i><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg></i><span>Atmosfer</span></button>
+    <button aria-label="Kostüm" data-tip="Kostüm" class="rb only3d" data-pop="popCost"><i><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3.5L5.5 5.5V18h13V5.5L15 3.5L12 9z M12 9v9 M5.5 13h13 M14 13l-.9 7.5 M15.5 13l.9 7.5"/></svg></i><span>Kostüm</span></button>
+    <button aria-label="Video kaydı" data-tip="Video kaydı" class="rb only3d" data-pop="popRec"><i><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h12v10H3zM15 10l6-3v10l-6-3"/></svg></i><span>Video</span></button>
+  </nav>
+
+  <section class="canvasArea ubk" id="viewSec">
+    <div class="flowbanner" id="flowBanner" hidden><span class="fb-dot"></span><span class="fb-txt">Akış önizleme</span><button id="flowRestart" title="Baştan oynat">⏮ Baştan</button><button id="flowExit" class="primary">✕ Önizlemeyi kapat</button></div>
+    <!-- 2D -->
+    <div id="view2d">
+      <div class="sfl sfl-l" id="stageHead" role="group" aria-label="Sahne zemini">
+        <div class="layoutseg" aria-label="Sahne zemini">
+            <button data-layout="1" title="Sahne 1 · Temel zemin">Sahne 1</button>
+            <button data-layout="2" title="Sahne 2 · Sarı alan dahil">Sahne 2</button>
+            <button data-layout="3" title="Sahne 3 · 2 m dikey hiza çizgileri">Sahne 3</button>
+          </div>
+      </div>
+      <div class="sfl sfl-r" id="stageTools" role="toolbar" aria-label="Sahne araçları">
+        <button class="mt on" id="mag" aria-pressed="true" aria-label="Mıknatıs" data-tip="Mıknatıs: sahne çizgilerine, diğer dansçıların hizasına, eşit aralığa, merkeze ve kenarlara yapıştırır. Sürüklerken Alt (iPad: ikinci parmak) geçici kapatır."><svg class="ic"><use href="#ic-magnet"/></svg></button>
+        <button class="mt" id="snap" aria-pressed="false" aria-label="Izgara" data-tip="Izgara: dansçıları 0,5 m'lik ızgaraya yapıştırır ve ızgarayı gösterir"><svg class="ic"><use href="#ic-grid"/></svg></button>
+        <button class="mt on" id="ghost" aria-pressed="true" aria-label="Önceki iz" data-tip="Önceki iz: önceki figürdeki yerleri kesikli daire ve yolla gösterir"><svg class="ic"><use href="#ic-ghost"/></svg></button>
+        <span class="vsep"></span>
+        <button class="mt lockbtn sexE" id="lockE" aria-pressed="false" aria-label="Erkekleri kilitle" data-tip="Erkekleri kilitle: seçilemez ve taşınamaz"><svg class="ic"><use href="#ic-unlock"/></svg><i class="ldot"></i></button>
+        <button class="mt lockbtn sexK" id="lockK" aria-pressed="false" aria-label="Kızları kilitle" data-tip="Kızları kilitle: seçilemez ve taşınamaz"><svg class="ic"><use href="#ic-unlock"/></svg><i class="ldot"></i></button>
+        <span class="vsep"></span>
+        <button class="mt" id="zOut" aria-label="Uzaklaştır" data-tip="Uzaklaştır (Ctrl + tekerlek)"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+        <button class="mt zpct" id="zoomLbl" aria-label="Sahneyi sığdır" data-tip="Sahneyi ekrana sığdır">100%</button>
+        <button class="mt" id="zIn" aria-label="Yakınlaştır" data-tip="Yakınlaştır (Ctrl + tekerlek)"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      </div>
+      <div class="sfl selcard" id="selCard" hidden></div>
+      <div class="sfl beatbox" id="beat2d" hidden aria-live="off"><span class="lbl">Sayım</span><b>1</b><small>/ 9</small><em class="olc"></em></div>
+      <svg id="stage" xmlns="http://www.w3.org/2000/svg" aria-label="Üstten sahne yerleşimi">
+        <g id="gStatic"></g><g id="gGrid" class="s2grid" pointer-events="none"></g><g id="gPlus"></g><g id="gGuides"></g><g id="gGhost"></g><g id="gDancers"></g>
+        <rect id="boxSel" fill="rgba(255,211,109,.12)" stroke="#ffd36d" stroke-width=".03" stroke-dasharray=".12 .08" visibility="hidden"/>
+      </svg>
+
+      <!-- alt komut menüsü (tasarım: Sahne2D.dc.html → bar): her zaman görünür; seçim yokken "Seçim yok" ve soluk düğmeler -->
+      <div class="selbar" id="selbar" role="toolbar" aria-label="Seçim komutları">
+        <span class="selcount"><b id="selInfo">Seçim yok</b></span>
+        <div class="sg"><button class="sgbtn" aria-haspopup="true" aria-expanded="false" data-g="al"><i><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h16"/></svg></i>Hizala</button><div class="sgmenu" hidden><div class="sgtitle">Hizala</div><div class="sggrid"><button id="alH" title="Seçilenleri aynı yatay hizaya getir"><i>═</i><span>Yatay hiza</span></button><button id="alV" title="Seçilenleri aynı dikey hizaya getir"><i>║</i><span>Dikey hiza</span></button><button id="dsH" title="Yatayda eşit aralıkla dağıt"><i>↔</i><span>Yatay dağıt</span></button><button id="dsV" title="Dikeyde eşit aralıkla dağıt"><i>↕</i><span>Dikey dağıt</span></button><button id="mirror" title="Merkez çizgisine göre aynala"><i>⇋</i><span>Aynala</span></button><button id="center" title="Seçimi sahne ortasına al"><i>⊕</i><span>Ortala</span></button></div></div></div>
+        <div class="sg"><button class="sgbtn" aria-haspopup="true" aria-expanded="false" data-g="tf" id="sgTf"><i><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/></svg></i>Dönüştür</button><div class="sgmenu wide" hidden><div class="sgtitle">Boyut</div><div class="sggrid"><button id="scUp" title="Grubu genişlet (+)"><i>⤢</i><span>Genişlet</span></button><button id="scDn" title="Grubu daralt (−)"><i>⤡</i><span>Daralt</span></button><button id="scHUp" title="Sadece yatayda genişlet"><i>↔</i><span>Yatay aç</span></button><button id="scHDn" title="Sadece yatayda daralt"><i>→←</i><span>Yatay sıkıştır</span></button><button id="scVUp" title="Sadece dikeyde genişlet"><i>↕</i><span>Dikey aç</span></button><button id="scVDn" title="Sadece dikeyde daralt"><i>⇵</i><span>Dikey sıkıştır</span></button></div><div class="sgtitle">Döndür · seçimin üstündeki ◯ tutamağı da sürüklenebilir (Shift: 15°)</div><div class="rotq"><button data-rotq="-90" title="90° saat yönünün tersine">↺90°</button><button data-rotq="-45" title="45° saat yönünün tersine">↺45°</button><button data-rotq="180" title="180°">180°</button><button data-rotq="45" title="45° saat yönünde">↻45°</button><button data-rotq="90" title="90° saat yönünde">↻90°</button></div><div class="rotdeg"><input id="rotDeg" type="number" step="5" value="30" inputmode="decimal" aria-label="Derece"><span>° (+ saat yönü)</span><button id="rotGo">Döndür</button></div><div class="sgtitle">Dönme merkezi</div><div class="seg wide"><button data-piv="grp">Küme merkezi</button><button data-piv="dan">Dansçı</button><button data-piv="stage">Sahne merkezi</button></div><select id="pivId" hidden aria-label="Merkezdeki dansçı"></select><div class="sgtitle">Dansçıların yönü</div><div class="seg wide"><button data-fm="aud" title="Yönler değişmez: seyirciye bakan bakmaya devam eder">Seyirciye bak</button><button data-fm="rot" title="Yönler dizilimle birlikte döner">Dizilimle dön</button></div><div class="sgtitle">Bu figüre geçiş (önceki figürden)</div><div class="seg wide"><button data-tm="line" title="Dansçılar yeni yerlerine düz yürür">Düz</button><button data-tm="orb" title="Dizilim şeklini koruyarak merkez etrafında döner (çark gibi)">Yörünge (çark)</button></div><div class="sgtitle">Diğer dönüşümler</div><div class="sggrid big"><button id="tfMirLR" title="Merkeze göre sağ-sol ayna"><i>⇋</i><span>Ayna sağ-sol</span></button><button id="tfMirFB" title="Merkeze göre ön-arka ayna"><i>⇵</i><span>Ayna ön-arka</span></button><button id="tfIn" title="Aralıkları orantılı küçült"><i>⤡</i><span>Daralt</span></button><button id="tfOut" title="Aralıkları orantılı büyüt"><i>⤢</i><span>Genişlet</span></button><button id="tfEven" title="Sırada uçlar arası eşit, halkada eşit açı"><i>⋯</i><span>Eşit aralık</span></button><button id="tfAlH" title="Merkezden geçen yatay çizgiye"><i>═</i><span>Yatay hiza</span></button><button id="tfAlV" title="Merkezden geçen dikey çizgiye"><i>║</i><span>Dikey hiza</span></button><button id="tfAlD1" title="Merkezden geçen çapraz çizgiye (sol ön → sağ arka)"><i>⟋</i><span>Çapraz ⟋</span></button><button id="tfAlD2" title="Merkezden geçen çapraz çizgiye (sol arka → sağ ön)"><i>⟍</i><span>Çapraz ⟍</span></button></div></div></div>
+        <div class="sg"><button class="sgbtn" aria-haspopup="true" aria-expanded="false" data-g="fc"><i><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i>Yön</button><div class="sgmenu" hidden><div class="sgtitle">Yön</div><div class="sggrid"><button id="fcFront" title="Seyirciye dönük"><i>↓</i><span>Seyirciye</span></button><button id="fcBack" title="Arkaya (fona) dönük"><i>↑</i><span>Arkaya</span></button><button id="fcLeft" title="Sola dönük"><i>←</i><span>Sola</span></button><button id="fcRight" title="Sağa dönük"><i>→</i><span>Sağa</span></button><button id="fcCCW" title="45° sola döndür (Q)"><i>⟲</i><span>45° sola</span></button><button id="fcCW" title="45° sağa döndür (E)"><i>⟳</i><span>45° sağa</span></button><button id="fcCenter" title="Sahne ortasına dönük"><i>⊙</i><span>Merkeze</span></button></div></div></div>
+        <div class="sg"><button class="sgbtn" aria-haspopup="true" aria-expanded="false" data-g="or"><i><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2M20 4v4h-4"/></svg></i>Daire dönüşü</button><div class="sgmenu" hidden><div class="sgtitle">Daire dönüşü</div><div class="sggrid"><button id="orCw5" title="Saat yönünde yarım tur"><i>⟳</i><span>Yarım tur</span></button><button id="orCw1" title="Saat yönünde 1 tur"><i>⟳</i><span>1 tur</span></button><button id="orCc5" title="Saat yönünün tersine yarım tur"><i>⟲</i><span>Ters yarım tur</span></button><button id="orCc1" title="Saat yönünün tersine 1 tur"><i>⟲</i><span>Ters 1 tur</span></button></div></div></div>
+        <div class="sg"><button class="sgbtn" aria-haspopup="true" aria-expanded="false" data-g="ks"><i><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h4v16H3zM17 4h4v16h-4zM10 12h4"/></svg></i>Kulis</button><div class="sgmenu" hidden><div class="sgtitle">Kulis</div><div class="sggrid"><button id="selOut" title="Seçilenleri kulise çıkar"><i>⇥</i><span>Kulise çıkar</span></button><button id="selIn" title="Seçilenleri sahneye al"><i>⇤</i><span>Sahneye al</span></button></div><div id="exitModeRow" hidden><div class="sgtitle" style="margin-top:8px">Kulise çıkış</div><div class="seg wide"><button id="exWalk" title="Sakin adımlarla yürüyerek çıkar (1,4 m/sn)">Yürüyerek</button><button id="exRun" title="Hızlı yürüyüşle çıkar: normal yürüyüş adımı, daha hızlı (3,5 m/sn)">Koşarak</button></div><p class="exwarn" id="exWarn" hidden></p></div><div id="enterModeRow" hidden><div class="sgtitle" style="margin-top:8px">Sahneye giriş</div><div class="seg wide"><button id="enWalk" title="Kulisten sakin adımlarla yürüyerek girer (1,4 m/sn)">Yürüyerek</button><button id="enRun" title="Kulisten hızlı yürüyüşle girer: normal yürüyüş adımı, daha hızlı (3,5 m/sn)">Koşarak</button></div><p class="exwarn" id="enWarn" hidden></p></div></div></div>
+        <div class="sg"><button class="sgbtn" aria-haspopup="true" aria-expanded="false" data-g="cl"><i><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9a3 3 0 1 0 0 .01M16 9a3 3 0 1 0 0 .01M12 16a3 3 0 1 0 0 .01"/></svg></i>Küme oluştur</button><div class="sgmenu" hidden><div class="sgtitle">Kümeye ata (bu figür)</div><div class="swatches" id="cluSw"></div><div class="sggrid" style="margin-top:6px"><button id="cluNone"><i>○</i><span>Kümeden çıkar</span></button><button id="cluClear"><i>⌫</i><span>Figürde tümünü temizle</span></button></div></div></div>
+        <div class="sg"><button class="sgbtn" aria-haspopup="true" aria-expanded="false" data-g="tr" id="sgTr"><i><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M13 5h6v6"/></svg></i>Geçiş</button><div class="sgmenu wide" hidden><div class="sgtitle">Yeni geçiş · yeni bölüm eklenir</div><div class="sggrid big"><button id="trSwap" title="2 dansçı ya da 2 eşit küme birbirinin yerine oval yoldan geçer"><i>⇄</i><span>Yer değiştir</span></button><button id="trRows" title="İki sıra karşılıklı yer değiştirir; aralardan fermuar gibi geçer"><i>⇅</i><span>Sıralar yer değiştir</span></button><button id="trSquare" title="2×2 duran 4 dansçı aynı anda bir sonraki köşeye, kare merkezi etrafında yay çizerek geçer"><i>⟳</i><span>Kare dönüş (çark)</span></button><button id="trRing" title="3 ya da daha fazla dansçı halka şeklinde döner: her biri sıradakinin yerine geçer"><i>◌</i><span>Halka dönüşü</span></button></div><div class="sgtitle">Yer değiştirme · omuz ve yay</div><div class="seg wide"><button data-trside="1" title="Sağ omuzlar birbirine bakarak geçer">Sağ omuzdan</button><button data-trside="-1" title="Sol omuzlar birbirine bakarak geçer">Sol omuzdan</button></div><div class="seg wide"><button data-trw="0">Dar</button><button data-trw="1">Orta</button><button data-trw="2">Geniş</button></div><div class="sgtitle">Kare / halka · yön ve adım</div><div class="seg wide"><button data-trdir="1">↻ Saat yönü</button><button data-trdir="-1">↺ Ters yön</button></div><div class="seg wide"><button data-trstep="1" title="Bir sonraki köşe">1 · 90°</button><button data-trstep="2" title="Karşı köşe">2 · 180°</button><button data-trstep="3" title="Üç köşe öteye">3 · 270°</button></div><div class="sgtitle">Bu figüre geliş yolu (seçilenler)</div><div class="sggrid big"><button id="trArcIn" title="Önceki figürden bu figüre oval (yay) yoldan gelir; omuz ve yay seçeneklerini kullanır"><i>⌒</i><span>Oval yap</span></button><button id="trLine" title="Önceki figürden bu figüre düz gelir"><i>╱</i><span>Düz yap</span></button></div></div></div>
+        <div class="sg"><button class="sgbtn" aria-haspopup="true" aria-expanded="false" data-g="fg" id="sgFig"><i><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-3-3a3 3 0 0 1 3 3zM20 16a3 3 0 1 1-3-3a3 3 0 0 1 3 3z"/></svg></i>Oyun figürü</button><div class="sgmenu wide" hidden><div id="figPanel"><div class="sgtitle">Oyun figürleri</div><div class="figlist"><button data-fig="harm" class="on" title="Bir çift (erkek + kadın) ortak merkez etrafında zeybek adımlarıyla döner">Harmandalı – Kollu (Düz)</button></div><div class="sgtitle">Mod</div><div class="seg wide"><button data-fgmode="yer" title="Çiftler orta noktaları etrafında döner; yeni bölüm eklenir">Yerinde (çift dönüşü)</button><button data-fgmode="ilr" title="Bu figüre gelirken aynı adım ve kollarla hedeflere gidilir">İlerleyerek</button></div><div class="sgtitle">Ritim</div><div class="figbeat"><button id="figBeatDn" aria-label="Vuruş azalt">−</button><input id="figBeats" type="number" min="1" max="99" step="1" inputmode="numeric" aria-label="Vuruş sayısı"><button id="figBeatUp" aria-label="Vuruş artır">+</button><span>vuruş</span><div class="seg"><button data-fgmeter="9/4">9/4</button><button data-fgmeter="9/2">9/2</button></div></div><small class="figdur" id="figDur"></small><div id="figYerOpts"><div class="sgtitle">Yön ve tur</div><div class="seg wide"><button data-fgdir="1">↻ Saat yönü</button><button data-fgdir="-1">↺ Ters</button></div><div class="seg wide"><button data-fgturn="1" title="Tam tur: yerlerine dönerler">1 tur</button><button data-fgturn="0.5" title="Yarım tur: yer değiştirmiş biterler">½ tur</button></div><div class="sgtitle">Çiftler (erkek ⟲ kadın)</div><div id="figPairs"></div><div class="sggrid big" style="margin-top:6px;grid-template-columns:1fr"><button id="figAuto" title="En yakın erkek-kadın çiftleri"><i>⇆</i><span>Otomatik eşleştir</span></button></div></div><div class="figact"><button id="figApply" class="primary">Uygula</button><button id="figRemove" hidden>Figürü kaldır</button></div></div></div></div>
+        <span class="selsep" id="selSep" hidden></span>
+        <button id="selClose" class="ghost" title="Seçimi kaldır (Esc)" aria-label="Seçimi kaldır" hidden><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+
+      <div class="ubalerts" id="alerts" aria-live="polite"></div>
+      <div class="pickbar" id="pickBar" hidden><span id="pickTxt"></span><button id="pickDone">Bitir</button></div>
+    </div>
+
+    <!-- 3D -->
+    <div id="view3d" hidden>
+      <div class="c3"><canvas id="c3d"></canvas><canvas id="c3o"></canvas><div id="rec" class="rechud" hidden aria-hidden="true"><span class="cn k1"></span><span class="cn k2"></span><span class="cn k3"></span><span class="cn k4"></span><div class="pill"><span class="rdot"></span>KAYIT <b id="recHudT">0:00</b><span class="rsep">·</span><span id="recHudF">720p</span></div><div class="rbar"><i id="recHudBar"></i></div></div></div>
+      <div class="camdock" id="camBtns">
+        <button data-cam="seyirci" class="on">Seyirci</button>
+        <button data-cam="balkon">Balkon</button>
+        <button data-cam="kus">Kuşbakışı</button>
+        <button data-cam="sol">Sol kanat</button>
+        <button data-cam="sag">Sağ kanat</button>
+        <button data-cam="arka">Arka</button>
+      </div>
+      <!-- sahnenin üstünde yüzen gruplar (2D ile aynı): sol üst Sahne 1/2/3 ve seçim kartı; sağ üst yazısız ikonlar ve sayım -->
+      <div class="sfl sfl-l" id="stageHead3" role="group" aria-label="Sahne zemini">
+        <div class="layoutseg" aria-label="Sahne zemini">
+          <button data-layout="1" title="Sahne 1 · Temel zemin">Sahne 1</button>
+          <button data-layout="2" title="Sahne 2 · Sarı alan dahil">Sahne 2</button>
+          <button data-layout="3" title="Sahne 3 · 2 m dikey hiza çizgileri">Sahne 3</button>
+        </div>
+      </div>
+      <div class="sfl selcard" id="selCard3" hidden></div>
+      <div class="sfl sfl-r" id="camTools" role="toolbar" aria-label="Görünüm">
+        <button class="mt" id="camLabels" aria-pressed="false" aria-label="Dansçı numaraları" data-tip="Dansçı numaralarını göster / gizle"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></button>
+        <button class="mt" id="camFollow" aria-pressed="false" aria-label="Seçili dansçıyı takip et" data-tip="Seçili dansçıyı takip et"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg></button>
+        <button class="mt" id="camTour" aria-pressed="false" aria-label="Sahne turu" data-tip="Sahne turu: kamera sahnenin çevresinde döner"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2M20 4v4h-4"/></svg></button>
+      </div>
+      <div class="sfl beatbox" id="beat3d" hidden aria-live="off"><span class="lbl">Sayım</span><b>1</b><small>/ 9</small><em class="olc"></em></div>
+    </div>
+
+    <!-- Yüzen paneller -->
+    <div class="pop selp" id="popSel" hidden>
+      <div class="pophead"><b>Seçim</b><span class="spsum" id="spSelSum"></span><button class="x" title="Kapat" aria-label="Paneli kapat">✕</button></div>
+    <section class="sps">
+      <div class="spchips"><button id="selAll">Tümü</button><button id="selE">Erkekler</button><button id="selK">Kızlar</button><button id="selNone">Temizle</button></div>
+      <div class="spclu" id="cluList"></div>
+      <div class="spone" id="spOne" hidden>
+        <div class="sponeh"><span class="spbadge" id="spBadge"></span><div><b id="spName"></b><small id="spSex"></small></div></div>
+        <div class="spxy"><div><small>X</small><b id="spX"></b></div><div><small>Y</small><b id="spY"></b></div><div><small>Yön</small><b id="spDir"></b></div></div>
+      </div>
+      <div class="spnums" id="spMany" hidden></div>
+      <div class="sphelp" id="spNone">
+        <b>Dansçı seçilmedi</b>
+        <p>Dansçıya dokun; Shift ile çoklu seç ya da boş yerde sürükleyerek alan seç. Boşluk tuşunu basılı tutup sürükleyince sahne kayar; Ctrl + tekerlek yakınlaştırır. Ok tuşları seçileni 10 cm (Shift: 50 cm) kaydırır.</p>
+      </div>
+      <button id="multi" class="splink">☐ Çoklu seçim modu</button>
+    </section>
+    <section class="sps" id="spPose" hidden>
+      <div class="lbl">Duruş</div>
+      <div class="spgrid"><button data-sp="psStand" data-pose="stand">Ayakta</button><button data-sp="psKneel" data-pose="kneel">Diz çökmüş</button></div>
+      <div class="lbl">Kollar</div>
+      <div class="spgrid"><button data-sp="psUp" data-pose="up">Kollar yukarı</button><button data-sp="psDown" data-pose="down">Kollar aşağı</button></div>
+      <div id="kneeLegRow" hidden><div class="lbl">Diz çökmede önde olan ayak</div><div class="spgrid"><button id="psLegR" title="Sağ ayak önde, sol diz yerde">Sağ önde</button><button id="psLegL" title="Sol ayak önde, sağ diz yerde">Sol önde</button></div></div>
+      <div hidden><button id="psStand" title="Ayakta"><i>🧍</i><span>Ayakta</span></button><button id="psKneel" title="Diz çök"><i>🧎</i><span>Diz çök</span></button><button id="psUp" title="Kolları kaldır"><i>🙌</i><span>Kollar yukarı</span></button><button id="psDown" title="Kolları indir"><i>👇</i><span>Kollar aşağı</span></button></div>
+      <div class="lbl">Renk (küme)</div>
+      <div class="spsw" id="spSw"></div>
+    </section>
+    <details class="sps spleg">
+      <summary><span class="lbl">Gösterim</span><svg class="ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="legend">
+          <span><i class="dot erk"></i>Erkek</span>
+          <span><i class="dot kz"></i>Kız</span>
+          <span><i class="dot sec"></i>Seçili</span>
+          <span><i class="dot kul"></i>Kulis</span>
+          <span><i class="dot diz"></i>Diz çökmüş</span><span><i class="dot kol"></i>Kollar yukarı</span>
+        </div>
+    </details>
+    </div>
+
+    <div class="pop" id="popStage" hidden>
+      <div class="pophead"><b>Sahnedekiler · Giriş-çıkış</b><button class="x" title="Kapat">✕</button></div>
+      <div class="row"><button id="onAll">Herkes</button><button id="onE">Sadece erkekler</button><button id="onK">Sadece kızlar</button></div>
+      <p class="hint strong" id="onInfo"></p>
+      <label class="field">Kulise çıkış tarafı <select id="gateSel"></select></label>
+      <p class="hint">Ayarlar açık olan figüre uygulanır. Aynı şeritten girenler kulisten sahnedeki aralıklarıyla dizili çıkar: hepsi aynı anda kalkar, aynı hızla aynı mesafeyi yürür ve yerlerine aynı anda varır. Çıkış bunun tersidir. Kulisteki bekleme yerleri bu diziye göre ayarlanır. 3D'de kulistekiler görünmez.</p>
+      <div class="wqhead"><b>Kulis sırası</b><button id="wqAuto" title="Bu figürdeki tüm kulis şeritlerini kurala göre sırala; elle sıralamayı kaldırır">Otomatik sırala</button></div>
+      <p class="hint" id="wqHint">Her şeritte sahneye en yakın bekleyen solda. Sürükle-bırak ile sırayı ya da şeridi değiştir. Kulis girişlerindeki + ile şeride dansçı ekle.</p>
+      <div id="wqList"></div>
+      <p class="exwarn" id="wqWarn" hidden></p>
+    </div>
+
+    <div class="pop" id="popPlus" hidden>
+      <div class="pophead"><b id="plTitle">Kulis girişi</b><button class="x" title="Kapat">✕</button></div>
+      <p class="hint" id="plHint">Seçilenler önceki figürde bu şeridin bekleme sırasına eklenir ve bu figürde sahneye girer.</p>
+      <small class="plsub">Kulistekiler</small><div class="plchips" id="plOff"></div>
+      <small class="plsub">Sahnedekiler</small><div class="plchips" id="plOn"></div>
+      <small class="plsub">Sahnedeki yerleri</small>
+      <div class="seg wide plmode"><button id="plModeAuto" class="on" title="Önceki sahne yerine; yoksa şerit hizasında kulis tarafındaki yarıya eşit aralıkla">Otomatik</button><button id="plModePick" title="Onayladıktan sonra sırayla sahnede hedef noktalarına dokun">Sahnede göstereceğim</button></div>
+      <div class="plfoot"><span id="plCount">Seçilen yok</span><button id="plCancel">İptal</button><button id="plOk" class="primary" disabled>Onayla</button></div>
+    </div>
+
+    <div class="pop" id="popForm" hidden>
+      <div class="pophead"><b>Dizilim</b><button class="x" title="Kapat">✕</button></div>
+      <div class="formgrid">
+        <button id="mkLine"><b>—</b>Sıra</button>
+        <button id="mkCircle"><b>○</b>Daire</button>
+        <button id="mkHalf"><b>◠</b>Yarım ay</button>
+        <button id="mkHalfR"><b>◡</b>Ters yarım ay</button>
+        <button id="mkTwo"><b>○○</b>2 daire</button>
+        <button id="mkVup"><b>V</b>Aşağıdan yukarıya V</button>
+        <button id="mkVdown"><b>Λ</b>Yukarıdan aşağıya V</button>
+        <button id="mkGrid4"><b>⁘</b>4/4 yatay sıra</button>
+        <button id="mkBlock4"><b>⊞</b>4/4 kare blok</button>
+        <button id="mkDiagR"><b>⟋⟋</b>Çapraz 2 sıra (/)</button>
+        <button id="mkDiagL"><b>⟍⟍</b>Çapraz 2 sıra (\)</button>
+      </div>
+      <label class="field">Yerleştirme</label>
+      <div class="seg wide" style="margin-top:4px"><button data-fmode="near" title="Her dansçı dizilimde kendisine en yakın noktaya gider">En kısa yol</button><button data-fmode="num" title="Numara sırasıyla: 1 en kısa, önden ve soldan başlar">1 → 16 sırası</button></div>
+      <p class="hint">En kısa yol: dansçılar dizilimde kendilerine en yakın noktaya gider; önceki figürü sonradan değiştirsen bile yeniden en yakın noktaya dağılırlar. Elle sürüklediğin dansçı dizilimden ayrılır ve bıraktığın yerde kalır.</p>
+      <label class="field">Dizilim aralığı <span><input id="spacing" type="number" step="0.1" min="0.4" value="1"> m</span></label>
+      <p class="hint">Önce dansçıları seç. Hizalama, genişlet/daralt ve aynalama seçim yapınca sahnenin üstünde açılan araç çubuğunda. Klavyede + / − ile grubu açıp sıkıştırabilirsin.</p>
+      <div class="myforms">
+        <div class="mfhead"><b>Benim dizilimlerim</b><button id="mfSave" class="primary" title="Seçili dansçıların (seçim yoksa tüm sahnenin) dizilimini kaydet">＋ Kaydet</button></div>
+        <div id="mfList"></div>
+        <p class="hint">Sahnede bir dizilim kur, dansçıları seç ve "＋ Kaydet"e bas. Uygulamak için dansçıları seçip kaydettiğin dizilime dokun (seçim yoksa herkese uygulanır). Kayıtlar bütün oyunlarda kullanılabilir.</p>
+      </div>
+    </div>
+
+    <div class="pop" id="popNotes" hidden>
+      <div class="pophead"><b>Notlar</b><button class="x" title="Kapat">✕</button></div>
+      <div class="seg wide ntabs" role="tablist"><button data-nt="fig" class="on" id="ntTabFig">Bu figür</button><button data-nt="game" id="ntTabGame">Bu oyun</button><button data-nt="gen" id="ntTabGen">Genel</button></div>
+      <label class="ntlbl" id="ntLbl" for="ntText"></label>
+      <textarea id="ntText"></textarea>
+      <textarea id="ntGeneral" hidden placeholder="Ekip için genel notlar: prova saatleri, kostüm, dikkat edilecekler…"></textarea>
+      <small class="nthint" id="ntHint"></small>
+    </div>
+
+    <div class="pop fly3" id="popMusic" hidden>
+      <div class="pophead"><span class="phic"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-3-3a3 3 0 0 1 3 3zM20 16a3 3 0 1 1-3-3a3 3 0 0 1 3 3z"/></svg></span><b>Ritim</b><button class="x" title="Kapat" aria-label="Paneli kapat"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <div class="popbody">
+      <div class="sect"><div class="lbl">Metronom</div>
+        <div class="prow3"><span>Oynatırken metronom</span><button id="metOn" class="switch" role="switch" aria-checked="false" aria-label="Oynatırken metronom"><i></i></button></div>
+        <p class="hint mdesc">9'luk zeybek ritmi klasik metronom tıkıyla çalar: grup başları yüksek ve güçlü, diğer vuruşlar normal tık.</p>
+        <div class="prow3"><span>Ölçü</span><div class="seg" id="meterSeg"><button data-meter="9/4">9/4</button><button data-meter="9/2">9/2</button></div></div>
+        <label class="prow3"><span>Vurgu grupları</span><select id="metGroup">
+          <option value="2+2+2+3">2+2+2+3</option><option value="2+2+3+2">2+2+3+2</option><option value="2+3+2+2">2+3+2+2</option><option value="3+2+2+2">3+2+2+2</option><option value="9">Eşit (9 vuruş)</option></select></label>
+        <div class="tile tempo">
+          <div class="trow"><span class="tl">Tempo</span><span class="tv"><input id="bpm" type="number" min="30" max="300" step="1" inputmode="numeric" aria-label="Tempo (vuruş/dk)"><small id="bpmUnit">vuruş/dk</small></span></div>
+          <input id="bpmRange" type="range" min="30" max="300" step="1" aria-label="Tempo">
+          <div class="beatdots big" id="beatTest"></div>
+          <div class="minfo" id="metInfo"></div>
+          <div class="tbtns"><button id="tapBtn"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5a2 2 0 1 1 4 0v6M13 10V8a2 2 0 1 1 4 0v5a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-3l-2-4a1.5 1.5 0 0 1 2.6-1.5L9 14"/></svg>Tap tempo</button><button id="metTest"><svg class="ic fill" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg><span>Dinle</span></button></div>
+        </div>
+        <label class="prow3"><span>Ses</span><span class="rngw"><input id="metVol" type="range" min="0" max="1" step="0.05" aria-label="Metronom ses düzeyi"><output id="metVolVal" class="val"></output></span></label>
+        <button class="more" id="metHelpBtn" aria-expanded="false" aria-controls="metHelp">Nasıl çalışır?<svg class="ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <p class="hint" id="metHelp" hidden>Koreografi 0. saniyede ölçünün 1. vuruşuyla başlar. 9/2'de her vuruş bir ikilik (iki dörtlük) sürer. Figürlerin bekleme ve geçiş sürelerini figür ayarlarından (⚙) ölçü cinsinden verebilirsin. Vurgulu vuruşlar turuncu ve daha büyük gösterilir.</p>
+      </div>
+      </div>
+    </div>
+
+    <div class="pop fly3" id="popAtmo" hidden>
+      <div class="pophead"><span class="phic"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg></span><b>Atmosfer</b><button class="x" title="Kapat" aria-label="Paneli kapat"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <div class="popbody">
+      <div class="sect"><div class="lbl">Hazır ortam</div>
+        <div class="presets" id="atmoBtns"><button data-atmo="gala"><span class="th th-gala"></span><span>Gala</span></button><button data-atmo="prova"><span class="th th-prova"></span><span>Prova</span></button><button data-atmo="acik"><span class="th th-acik"></span><span>Açık hava</span></button></div>
+      </div>
+      <div class="sect"><div class="lbl">Işık ve hava</div>
+        <label class="prow3"><span>Sis / duman</span><span class="rngw"><input id="fog" type="range" min="0" max="1" step="0.05" aria-label="Sis yoğunluğu"><output id="fogVal" class="val"></output></span></label>
+        <label class="prow3"><span>Parlama</span><span class="rngw"><input id="glow" type="range" min="0" max="100" step="1" aria-label="Parlama" title="Işıkların etrafındaki parlama (bloom). Düşük kalitede kapalıdır."><output id="glowVal" class="val"></output></span></label>
+        <div class="cgrid">
+          <label class="tile cpick"><span class="cdot"><input id="cBackdrop" type="color" aria-label="Fon rengi"></span><span><span class="cn3">Fon</span><small class="hex" data-hex="cBackdrop"></small></span></label>
+          <label class="tile cpick"><span class="cdot"><input id="cFloor" type="color" aria-label="Zemin rengi"></span><span><span class="cn3">Zemin</span><small class="hex" data-hex="cFloor"></small></span></label>
+        </div>
+      </div>
+      <div class="sect"><div class="lbl">Sahnede göster</div>
+        <div class="tggrid"><label class="tg"><input type="checkbox" id="beams"><span class="ck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span>Işık huzmeleri</span></label><label class="tg"><input type="checkbox" id="follow"><span class="ck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span>Takip spotu</span></label><label class="tg"><input type="checkbox" id="seats"><span class="ck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span>Seyirci koltukları</span></label><label class="tg"><input type="checkbox" id="lines"><span class="ck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span>Zemin çizgileri</span></label><label class="tg"><input type="checkbox" id="labels"><span class="ck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span>Numaralar</span></label><label class="tg"><input type="checkbox" id="clusters"><span class="ck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span>Küme renkleri</span></label></div>
+      </div>
+      <div class="sect"><div class="lbl">Performans</div>
+        <div class="prow3"><span>Görüntü kalitesi</span><div class="seg" id="q3dBtns"><button data-q3d="high" title="Gerçek gölgeler, tam çözünürlük bloom, 4× kenar yumuşatma">Yüksek</button><button data-q3d="mid" title="Daha küçük gölge haritası, yarım çözünürlük bloom (tablet önerisi)">Orta</button><button data-q3d="low" title="Gölge lekesi, son işleme kapalı, en akıcı">Düşük</button></div></div>
+        <label class="prow3"><span>Kare hızını göster</span><input type="checkbox" class="swc" id="fps3d" role="switch"></label>
+        <p class="hint">Kare hızı uzun süre 30'un altında kalırsa kalite otomatik olarak bir kademe düşer. Ayar bu cihazda hatırlanır.</p>
+      </div>
+      </div>
+    </div>
+
+    <div class="pop fly3" id="popCost" hidden>
+      <div class="pophead"><span class="phic"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3.5L5.5 5.5V18h13V5.5L15 3.5L12 9z M12 9v9 M5.5 13h13 M14 13l-.9 7.5 M15.5 13l.9 7.5"/></svg></span><b>Kostüm</b><button class="x" title="Kapat" aria-label="Paneli kapat"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <div class="popbody">
+      <div class="seg wide"><button data-outfit="costume">Kostüm</button><button data-outfit="practice">Prova (tişört + eşofman)</button></div>
+      <div id="outCostume" class="sect">
+        <div class="lbl">Hazır takımlar</div>
+        <div class="chips2" id="costPresets"><button data-cp="0"><span class="psw" style="background:linear-gradient(135deg,#7a1020 50%,#16161c 50%)"></span>Kırmızı–siyah</button><button data-cp="1"><span class="psw" style="background:linear-gradient(135deg,#1d3f8a 50%,#f4f4f4 50%)"></span>Mavi–beyaz</button><button data-cp="2"><span class="psw" style="background:linear-gradient(135deg,#1f5a37 50%,#d9b13b 50%)"></span>Yeşil–altın</button><button data-cp="3"><span class="psw" style="background:linear-gradient(135deg,#4a2470 50%,#b9bcc6 50%)"></span>Mor–gümüş</button></div>
+        <div class="kgrp" id="costE"><span class="khead kE">Erkek</span></div>
+        <div class="kgrp" id="costK"><span class="khead kK">Kız</span></div>
+        <label class="prow3"><span>Erkeklerde başlık</span><input type="checkbox" class="swc" id="hatOn" role="switch"></label>
+      </div>
+      <div id="outPractice" class="sect" hidden>
+        <div class="lbl">Hazır takımlar</div>
+        <div class="chips2" id="pracPresets"><button data-pp="0"><span class="psw" style="background:linear-gradient(135deg,#f2f2f2 50%,#1c1d22 50%)"></span>Beyaz–siyah</button><button data-pp="1"><span class="psw" style="background:linear-gradient(135deg,#1e1f24 50%,#15161a 50%)"></span>Siyah–siyah</button><button data-pp="2"><span class="psw" style="background:linear-gradient(135deg,#c0182c 50%,#1c1d22 50%)"></span>Ekip rengi</button></div>
+        <div class="kgrp" id="pracE"><span class="khead kE">Erkek</span></div>
+        <div class="kgrp" id="pracK"><span class="khead kK">Kız</span></div>
+        <p class="hint">Prova kıyafeti: kısa kollu tişört, eşofman altı ve spor ayakkabı.</p>
+      </div>
+      </div>
+    </div>
+
+    <div class="pop fly3" id="popRec" hidden>
+      <div class="pophead"><span class="phic"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h12v10H3zM15 10l6-3v10l-6-3"/></svg></span><b>Video kaydı</b><button class="x" title="Kapat" aria-label="Paneli kapat"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <div class="popbody">
+      <div class="sect"><div class="lbl">Çözünürlük</div>
+        <div class="seg wide" id="recResSeg"><button data-res="720">720p</button><button data-res="1080">1080p</button></div>
+        <select id="recRes" hidden aria-hidden="true"><option value="720">720p</option><option value="1080">1080p</option></select>
+        <p class="hint">Kaydı üst çubuktaki "Video kaydet" düğmesiyle başlat. Koreografi baştan sona oynatılır ve 3D görüntü video olarak indirilir. Kayıt sırasında kamera açısını değiştirebilirsin; kayıt bitene kadar bu sekmede kal.</p>
+      </div>
+      </div>
+    </div>
+
+  </section>
+  <!-- Sağ panel (tasarım: Sahne2D.dc.html → aside). Düğmeler mevcut işlevleri çağırır (src/ui/aside.ts). -->
+
+  <section id="setPage" class="ubk ayr" hidden>
+    <!-- Ayarlar (tasarım: UyumBirlik-gecis/tasarim/Ayarlar.dc.html): solda bölüm menüsü, sağda kartlar. Kimlikler eskisiyle aynı. -->
+    <nav class="aynav" aria-label="Ayarlar bölümleri">
+      <div class="ayttl">Ayarlar</div>
+      <div class="ayoyun">Açık oyun · <b id="ayOyunAd"></b></div>
+      <div class="aynvs"><button class="aynv on" data-ayb="dansci" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8a3 3 0 1 0 0 .01M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M17 11a2.5 2.5 0 1 0 0 .01M15 20c0-2.4 1.6-4.4 4-5"/></svg><span>Dansçılar</span></button><button class="aynv" data-ayb="sahne" aria-current="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3zM3 10h18M3 14h18M12 5v14"/></svg><span>Sahne</span></button><button class="aynv" data-ayb="gorunum" aria-current="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.6-.5-1-1-1h-5a3 3 0 0 1 0-6h1c.6 0 1-.4 1-1a9 9 0 0 0-5-1z"/></svg><span>Görünüm</span></button><button class="aynv" data-ayb="veri" aria-current="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 7v10c0 1.7 3.6 3 8 3s8-1.3 8-3V7M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><span>Yedekleme ve veri</span></button><button class="aynv" data-ayb="hakkinda" aria-current="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v6M12 7.5v.01"/></svg><span>Hakkında</span></button></div>
+    </nav>
+    <div class="aymain">
+      <div class="aybol" data-ayb="dansci">
+        <div class="aycard">
+          <div class="aybas"><div><div class="ayh2">Kadro</div><div class="aysub">Oyundaki dansçı sayısı. Sahnede en fazla 32 dansçı olabilir; fazlası kulise eklenir.</div></div></div>
+          <div class="aykadro">
+            <div class="aykd"><span class="aytok e"></span><span>Erkek</span><div class="aystep"><button data-step="nE" data-d="-1" aria-label="Erkek sayısını azalt">−</button><input id="nE" type="number" min="0" max="60" aria-label="Erkek sayısı"><button data-step="nE" data-d="1" aria-label="Erkek sayısını artır">+</button></div></div>
+            <div class="aykd"><span class="aytok k"></span><span>Kız</span><div class="aystep"><button data-step="nK" data-d="-1" aria-label="Kız sayısını azalt">−</button><input id="nK" type="number" min="0" max="60" aria-label="Kız sayısı"><button data-step="nK" data-d="1" aria-label="Kız sayısını artır">+</button></div></div>
+            <button id="nApply" class="aybtn primary">Kadroyu güncelle</button>
+          </div>
+        </div>
+        <div class="aycard dlist">
+          <div class="aybas"><div><div class="ayh2">Dansçı bilgileri</div><div class="aysub">İsim ve boy (cm), otomatik kaydedilir. Boy 3D önizlemede karakter boyunu belirler; boş bırakılırsa 170 cm sayılır. "Boya göre numarala" numaraları kısadan uzuna yeniden verir.</div></div>
+            <div class="ayara"><input id="dAra" class="ayinp" type="search" placeholder="İsim ara" aria-label="Dansçı ara" autocomplete="off"><button id="byHeight" class="aybtn" title="Erkeklerde 1, kızlarda 17 en kısa olacak şekilde numaraları boya göre yeniden ver"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M4 17l3 3 3-3M17 20V4M14 7l3-3 3 3"/></svg>Boya göre numarala</button></div></div>
+          <div class="dcols"><div><div class="dhead"><span>Erkekler</span><small id="dSayE"></small></div><div id="dlistE"></div></div><div><div class="dhead"><span>Kızlar</span><small id="dSayK"></small></div><div id="dlistK"></div></div></div>
+        </div>
+      </div>
+      <div class="aybol" data-ayb="sahne" hidden>
+        <div class="aycard">
+          <div><div class="ayh2">Sahne ölçüleri</div><div class="aysub">Varsayılan değerler THOF yarışma sahnesine göre (16 × 12 m).</div></div>
+          <div class="aysahne">
+            <div class="ayform">
+              <label class="ayrow"><span>Genişlik</span><span class="aybir"><input id="stW" class="ayinp num" type="number" min="4" max="30" step="0.5"><span>m</span></span></label>
+              <label class="ayrow"><span>Derinlik</span><span class="aybir"><input id="stD" class="ayinp num" type="number" min="3" max="20" step="0.5"><span>m</span></span></label>
+              <label class="ayrow"><span>Kulis girişi (her yan)</span><span class="aybir"><input id="stWings" class="ayinp num" type="number" min="1" max="6" step="1"><span>adet</span></span></label>
+              <div class="ayrow"><span>Çizgi düzeni</span><div class="ayseg" id="ayLayout" role="radiogroup" aria-label="Çizgi düzeni"><button data-layout="1" role="radio">Sahne 1</button><button data-layout="2" role="radio">Sahne 2</button><button data-layout="3" role="radio">Sahne 3</button></div></div>
+              <div><button id="stApply" class="aybtn primary">Sahneyi güncelle</button></div>
+            </div>
+            <div class="ayonizle"><div class="ayst" id="ayStage"></div><div class="aydim" id="ayDim"></div><div class="aysey">SEYİRCİ TARAFI</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="aybol" data-ayb="gorunum" hidden>
+        <div class="aycard" id="gorunumPanel">
+          <div class="aybas"><div><div class="ayh2">Tema</div><div class="aysub">Sistem seçeneği cihazının açık / koyu ayarını izler ve o değişince kendiliğinden geçer.</div></div><span id="temaSimdi" class="tsimdi">Şu an koyu</span></div>
+          <div class="thcs" role="radiogroup" aria-label="Tema">
+            <button class="thc" data-tema="koyu" role="radio" aria-checked="false"><span class="mini"><span class="ml k"><i></i></span></span><span class="thy"><span class="radio"></span><span><b>Koyu</b><small>Sahne ışığında göz yormaz</small></span></span></button>
+            <button class="thc" data-tema="acik" role="radio" aria-checked="false"><span class="mini"><span class="ml a"><i></i></span></span><span class="thy"><span class="radio"></span><span><b>Açık</b><small>Açık zemin, gündüz çalışması</small></span></span></button>
+            <button class="thc" data-tema="sistem" role="radio" aria-checked="false"><span class="mini"><span class="ml k"><i></i></span><span class="ml a yarim"><i></i></span></span><span class="thy"><span class="radio"></span><span><b>Sistem</b><small>Cihazın ayarını izler</small></span></span></button>
+          </div>
+        </div>
+        <div class="aycard">
+          <div><div class="ayh2">Kurumsal renkler</div><div class="aysub">Arayüzde ve sahnede kullanılan renkler. Kodu kopyalamak için dokun.</div></div>
+          <div class="aypal" id="ayPal"></div>
+        </div>
+        <div class="aycard">
+          <div class="ayh2">Çalışma alanı</div>
+          <div class="ayrow"><div><div class="ayad">Arayüz sesleri</div><div class="aysub">Açılış, kayıt, video ve metronom sesleri. Kapalıyken hiçbir ses çalmaz.</div></div><button id="sesBtn" class="aysw" role="switch" aria-checked="true" aria-label="Arayüz sesleri"><i></i></button></div>
+          <div class="ayrow"><div><div class="ayad">İsimleri 2D sahnede göster</div><div class="aysub">Dansçının ismi simgesinin altında yazar</div></div><button id="namesBtn" class="aysw" role="switch" aria-checked="true" aria-label="İsimleri 2D sahnede göster"><i></i></button></div>
+          <div class="ayrow"><div><div class="ayad">Mıknatıs</div><div class="aysub">Dansçılar sürüklenirken ızgara çizgilerine yapışır (2D sahnedeki mıknatısla aynı)</div></div><button id="ayMag" class="aysw" role="switch" aria-checked="true" aria-label="Mıknatıs"><i></i></button></div>
+        </div>
+      </div>
+      <div class="aybol" data-ayb="veri" hidden>
+        <div class="aycard" id="backupPanel">
+          <div class="ayh2">Yedekleme ve veri</div>
+          <div class="ayrow"><div><div class="ayad">Depolama</div><div class="aysub" id="ayDepo"></div></div><span class="aybuyuk" id="ayBoyut"></span></div>
+          <div class="aysub">Tüm oyunlar (sürüm geçmişleriyle), dizilimlerim, gösteri akışı ve genel notlar tek dosyaya yazılır. Yedekten yükleme bu cihazdaki oyunları silmez: yedekteki oyunlar eklenir, birebir aynısı varsa atlanır.</div>
+          <div class="aybtns"><button id="bkSave" class="aybtn primary">Tüm verileri yedekle</button><button id="bkLoad" class="aybtn">Yedekten geri yükle</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div>
+          <label class="aychk"><input type="checkbox" id="bkAudio"> Referans sesleri de yedekle (dosya büyür; küçük resimler her zaman eklenir)</label>
+        </div>
+        <div class="aycard">
+          <div class="ayh2">Açık oyun</div>
+          <label class="ayrow"><span>Ad</span><input id="pName" class="ayinp" type="text" style="width:240px"></label>
+          <div class="aybtns"><button id="export" class="aybtn">Bu oyunu dosyaya aktar</button><label class="aybtn" for="import">Dosyadan oyun ekle</label><input type="file" id="import" accept=".json,application/json" hidden><button id="newProject" class="aybtn">＋ Yeni oyun</button><button id="gotoLib" class="aybtn">Oyunlar</button></div>
+          <div class="aysub">Değişiklikler bu cihazda otomatik kaydedilir. Dosyadan oyun eklemek eski (V2, V3) dosyaları da açar.</div>
+        </div>
+        <div class="aycard">
+          <div class="ayh2">Sıfırlama</div>
+          <div class="ayrow"><div><div class="ayad">Bu figürü başlangıca döndür</div><div class="aysub">Açık oyundaki seçili figürün dizilişini oyun türünün başlangıç dizilişine döndürür</div></div><button id="resetFrame" class="aybtn danger">Başlangıca döndür</button></div>
+        </div>
+      </div>
+      <div class="aybol" data-ayb="hakkinda" hidden>
+        <div class="aycard" id="aboutPanel">
+          <div class="aylogo"><b>Uyum</b>Birlik</div>
+          <div class="aysub">Halk oyunları eğitmenleri, koreograflar ve ekipler için sahne tasarım ve koreografi simülasyon stüdyosu.</div>
+          <div class="ayinfo"><span>Sürüm</span><b id="appVer"></b><span>Derleme</span><span id="appBuild"></span><span>Bağlantı</span><span id="appNet"></span></div>
+          <p class="aysub" id="pwaHint"></p>
+          <div><button id="pwaInstall" class="aybtn primary" hidden>Uygulamayı yükle</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="socPage" class="ubk" hidden>
+    <div class="socbos"><h2 id="socTitle"></h2><p>Bu sayfa yakında gelecek.</p></div>
+  </section>
+  <section id="libPage" class="ubk" hidden>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="og-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="og-import" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 21h14"/></symbol>
+      <symbol id="og-db" viewBox="0 0 24 24"><path d="M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 7v10c0 1.7 3.6 3 8 3s8-1.3 8-3V7M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+      <symbol id="og-media" viewBox="0 0 24 24"><path d="M3 7h12v10H3zM15 10l6-3v10l-6-3"/></symbol>
+      <symbol id="og-search" viewBox="0 0 24 24"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"/></symbol>
+      <symbol id="og-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+      <symbol id="og-flow" viewBox="0 0 24 24"><path d="M4 6h11M4 12h11M4 18h7M18 15v6M15 18h6"/></symbol>
+      <symbol id="og-flowout" viewBox="0 0 24 24"><path d="M4 6h11M4 12h11M4 18h7M15 18h6"/></symbol>
+      <symbol id="og-hist" viewBox="0 0 24 24"><path d="M12 8v4l3 2M3 12a9 9 0 1 0 3-6.7M3 4v4h4"/></symbol>
+      <symbol id="og-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/></symbol>
+      <symbol id="og-copy" viewBox="0 0 24 24"><path d="M8 8h12v12H8zM4 16V4h12"/></symbol>
+      <symbol id="og-down" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></symbol>
+      <symbol id="og-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+      <symbol id="og-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+      <symbol id="og-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+      <symbol id="og-go" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="og-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+    </svg>
+    <div class="ogbas">
+      <div class="ogust">
+        <div><h2 id="libTitle">Tüm oyunlar</h2><small id="libInfo"></small></div>
+        <div class="ogbtns">
+          <button id="gEmpty" class="obtn danger" hidden><svg class="oic"><use href="#og-trash"/></svg>Çöpü boşalt</button>
+          <button id="gMedia" class="obtn" title="Fotoğraf ya da videodan dizilimleri ve geçişleri otomatik çıkar"><svg class="oic"><use href="#og-media"/></svg>Medyadan oluştur</button>
+          <button id="gImport" class="obtn"><svg class="oic"><use href="#og-import"/></svg>İçe aktar</button><input type="file" id="gImportFile" accept=".json,application/json" hidden>
+          <button id="gBackupAll" class="obtn"><svg class="oic"><use href="#og-db"/></svg>Tüm oyunları yedekle</button>
+          <button id="gNew" class="obtn primary"><svg class="oic"><use href="#og-plus"/></svg>Yeni oyun</button>
+        </div>
+      </div>
+      <div id="yedekUyari" class="yedekuyari" role="note">
+        <svg class="oic" aria-hidden="true"><use href="#og-db"/></svg>
+        <p><b>Oyunların bu tarayıcıda saklanıyor.</b> Tarayıcı verileri silinirse ya da başka cihaza geçersen kaybolur; düzenli yedek al. <span id="yedekSon"></span></p>
+        <button id="yedekSimdi" class="obtn">Şimdi yedekle</button>
+      </div>
+      <div class="ogsekme">
+        <nav class="ogklasor" id="folders" aria-label="Klasörler"></nav>
+        <div class="ogsag">
+          <span id="foldersR"></span>
+          <label class="ogara"><svg class="oic" aria-hidden="true"><use href="#og-search"/></svg><input id="gSearch" class="oinp" type="search" aria-label="Oyun ara" placeholder="Oyun ara" autocomplete="off"></label>
+        </div>
+      </div>
+      <div id="flowHost"></div>
+    </div>
+    <div class="ogliste"><div class="ogcards" id="cards"></div></div>
+    <div class="ogov" id="gOv" hidden>
+      <div class="ogovbox" role="dialog" aria-modal="true" aria-labelledby="ovName">
+        <div class="ogovserit" id="ovStrip"></div>
+        <button class="ogkapat" id="ovClose" aria-label="Kapat" title="Kapat"><svg class="oic"><use href="#og-x"/></svg></button>
+        <div class="ogovic">
+          <div class="ogovbas">
+            <div id="ovInfo">
+              <div class="ogovad"><h3 id="ovName"></h3><span class="ogacik" id="ovOpenBadge" hidden>Açık</span></div>
+              <div class="ogovmeta" id="ovMeta"></div>
+            </div>
+            <div class="ogduzen" id="ovEdit" hidden>
+              <input class="oinp" id="ovEdName" aria-label="Oyun adı">
+              <select class="oinp" id="ovEdFolder" aria-label="Klasör"></select>
+              <button class="obtn sm primary" id="ovEdSave">Kaydet</button>
+              <button class="obtn sm" id="ovEdCancel">Vazgeç</button>
+            </div>
+            <div class="ogislem" id="ovActs">
+              <button class="obtn danger" id="ovDel"><svg class="oic"><use href="#og-trash"/></svg>Sil</button>
+              <div class="ogmenuk">
+                <button class="obtn" id="ovMore" aria-expanded="false" aria-haspopup="true"><svg class="oic dolu" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>Diğer</button>
+                <div class="ogmenu" id="ovMenu" role="menu" hidden>
+                  <button role="menuitem" data-act="vers"><svg class="oic"><use href="#og-hist"/></svg>Yedekler</button>
+                  <button role="menuitem" data-act="edit"><svg class="oic"><use href="#og-edit"/></svg>Ad ve klasör</button>
+                  <button role="menuitem" data-act="copy"><svg class="oic"><use href="#og-copy"/></svg>Kopyala</button>
+                  <button role="menuitem" data-act="down"><svg class="oic"><use href="#og-down"/></svg>İndir</button>
+                </div>
+              </div>
+              <button class="obtn" id="ovFlow"><svg class="oic"><use href="#og-flow"/></svg><span>Akışa ekle</span></button>
+              <button class="obtn primary" id="ovOpen"><span>Aç</span><svg class="oic"><use href="#og-go"/></svg></button>
+            </div>
+            <div class="ogsor" id="ovConfirm" hidden>
+              <span>Oyun çöp kutusuna taşınsın mı?</span>
+              <button class="obtn" id="ovDelNo">Vazgeç</button>
+              <button class="obtn danger" id="ovDelPerm">Kalıcı olarak sil</button>
+              <button class="obtn dangerfill" id="ovDelYes">Evet, taşı</button>
+            </div>
+          </div>
+          <div class="ogyedek" id="verBox" hidden>
+            <div class="ogyedekbas"><span class="olbl">Yedekler</span><button class="obtn sm" id="verSnap"><svg class="oic"><use href="#og-plus"/></svg>Şimdi yedek al</button><button class="oib" id="verX" aria-label="Yedekleri kapat" title="Yedekleri kapat"><svg class="oic"><use href="#og-x"/></svg></button></div>
+            <div class="ogyedekler" id="verList"></div>
+            <p class="ognot">Her oyun için son 12 yedek saklanır. Oyun her açılışta (6 saatte bir) otomatik yedeklenir. Geri yüklemeden önce mevcut hâl de yedeğe eklenir.</p>
+          </div>
+          <div class="ogkuyu"><div class="ogsahne" id="ovStage"></div></div>
+          <div class="ogalt">
+            <div class="ogseyirci">SEYİRCİ TARAFI</div>
+            <div class="ogfig">
+              <button class="obtn kare" id="ovPrev" aria-label="Önceki figür"><svg class="oic"><use href="#og-left"/></svg></button>
+              <div class="ogpips" id="ovPips"></div>
+              <button class="obtn kare" id="ovNext" aria-label="Sonraki figür"><svg class="oic"><use href="#og-right"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+
+
+<div class="modal" id="dlg" hidden>
+  <div class="modalbox dlgbox" role="dialog" aria-modal="true">
+    <div class="pophead"><b id="dlgTitle"></b></div>
+    <p id="dlgMsg" class="dlgmsg"></p>
+    <div id="dlgBody"></div>
+    <div class="row dlgacts"><button id="dlgCancel">Vazgeç</button><button id="dlgOk" class="primary">Tamam</button></div>
+  </div>
+</div>
+
+<footer class="timeline ubk">
+  <div class="tlrow">
+    <div class="tlctl">
+      <button class="ib tl-only" id="fPrev" aria-label="Önceki figür" title="Önceki figür"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button id="play" class="playbtn" title="Oynat / duraklat (Boşluk)">▶</button>
+      <button class="ib tl-only" id="fNext" aria-label="Sonraki figür" title="Sonraki figür"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      <button class="ib tl-only" id="fReplay" aria-label="Geçişi izle" title="Geçişi baştan izle"><svg class="ic" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2M20 4v4h-4"/></svg></button>
+    </div>
+    <div class="frames" id="frames"></div>
+    <div class="tlright tl-only">
+      <div class="tlbtns">
+        <button class="tlbtn" id="fPart" title="Açık figüre yeni bölüm ekle (açık bölümün kopyası, aynı figürde)"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14M4 4h4M4 20h4"/></svg><span>Bölüm ekle</span></button>
+        <button class="tlbtn" id="fAdd" title="Yeni figür ekle"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Figür ekle</span></button>
+      </div>
+      <div class="tlmeta"><span class="sr" id="tlabel" aria-live="off">0.0 / 0.0 sn</span><button class="ib" id="toStart" title="Başa dön" aria-label="Başa dön">⏮</button><select id="speed" class="tl-only" title="Oynatma hızı"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select><button class="ib tl-only" id="frowToggle" title="Figürler: sırala, sil, süreler" aria-label="Figür listesi">☰</button><span id="tlTotal"></span></div>
+    </div>
+  </div>
+  <div class="framepop" id="framePop" hidden>
+    <div class="pophead"><b>Figürler</b><button class="x" id="framePopX" title="Kapat">✕</button></div>
+    <div class="fhead"><span>#</span><span>Figür / bölüm</span><span>Bekle (sn)</span><span>Geçiş (sn)</span><span style="text-align:right">Sıfırla · Sırala · Sil</span></div>
+    <div class="flist" id="flist"></div>
+    <div class="row" style="margin-top:10px"><button id="fAddP" class="primary">＋ Yeni figür (sona)</button><button id="fPartP">＋ Açık figüre bölüm ekle</button><button id="fMedia" title="Fotoğraf ya da videodan dizilimleri ve geçişleri otomatik çıkar">🎬 Medyadan oluştur</button></div>
+    <div class="barset" id="barSet">
+      <div class="row"><small>Seçili figür · bekle (ölçü)</small><button data-bh="0">0</button><button data-bh="0.5">½</button><button data-bh="1">1</button><button data-bh="2">2</button></div>
+      <div class="row"><small>Seçili figür · geçiş (ölçü)</small><button data-bt="0.5">½</button><button data-bt="1">1</button><button data-bt="2">2</button><button data-bt="3">3</button></div>
+      <p class="hint" id="barHint"></p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
